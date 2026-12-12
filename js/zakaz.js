@@ -1,4 +1,4 @@
-import { TELEFON, TOVARY } from './ceny.js?v=436e6864';
+import { TELEFON, TOVARY } from './ceny.js?v=4d6ae3fe';
 
 export const rub = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽';
 export const summa = k => TOVARY.reduce((s, t) => s + t.cena * (k[t.id] || 0), 0);

@@ -1,5 +1,5 @@
-import { TOVARY } from './ceny.js?v=436e6864';
-import { rub, summa, tekst, ssylka } from './zakaz.js?v=436e6864';
+import { TOVARY } from './ceny.js?v=4d6ae3fe';
+import { rub, summa, tekst, ssylka } from './zakaz.js?v=4d6ae3fe';
 
 const $ = (s, o = document) => o.querySelector(s);
 const korzina = { 35: 0, 70: 1, 1000: 0 };
@@ -15,7 +15,7 @@ function pokazat() {
   const s = summa(korzina), pusto = s === 0;
   document.querySelectorAll('[data-summa]').forEach(e => { e.textContent = rub(s); });
   knopka.setAttribute('aria-disabled', pusto);
-  knopka.textContent = pusto ? 'Выберите пачку на полке' : 'Отправить заказ в WhatsApp';
+  knopka.textContent = pusto ? 'Сначала выберите пачку' : 'Отправить заказ в WhatsApp';
   if (pusto) knopka.removeAttribute('href'); else knopka.href = ssylka(tekst(korzina, gorod.value));
   polosa();
 }
