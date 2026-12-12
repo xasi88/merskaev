@@ -1,0 +1,168 @@
+@font-face { font-family: "Golos"; src: url(../fonts/golos-cyr.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos"; src: url(../fonts/golos-lat.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20BD; }
+
+:root {
+  --bel: #fff; --chern: #0e0e0f; --krasny: #de0510; --krasny-2: #b4000a;
+  --ser: #f3f3f4; --liniya: #d9d9dc; --tekst-2: #55565a;
+  --pole: clamp(16px, 5vw, 64px); --shag: clamp(64px, 9vw, 96px);
+  --krivaya: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.5 "Golos", Arial, sans-serif; color: var(--chern); background: var(--bel); overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-weight: 700; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 5vw, 48px); }
+p, li, dd { text-wrap: pretty; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--krasny); outline-offset: 3px; }
+.shir { max-width: 1240px; margin-inline: auto; padding-inline: var(--pole); }
+.blok { padding-block: var(--shag); scroll-margin-top: 0; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-cenam { position: absolute; left: 16px; top: -80px; background: var(--chern); color: #fff; padding: 12px 16px; z-index: 9; }
+.k-cenam:focus { top: 12px; }
+.skryt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.knopka { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 32px; border: 0; border-radius: 8px;
+  background: var(--krasny); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color .2s var(--krivaya), transform .2s var(--krivaya); touch-action: manipulation; }
+.knopka:hover { background: var(--krasny-2); }
+.knopka:active { transform: scale(.98); }
+.knopka[aria-disabled="true"] { background: var(--liniya); color: var(--tekst-2); }
+
+/* Шапка */
+.shapka { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.shapka img { width: clamp(168px, 22vw, 248px); }
+.shapka nav { display: flex; gap: 8px; }
+.shapka nav a { display: flex; align-items: center; min-height: 48px; padding-inline: 12px; font-size: 16px; font-weight: 500; text-decoration: none; border-radius: 8px; transition: background-color .2s var(--krivaya); }
+.shapka nav a:hover { background: var(--ser); }
+.shapka nav a:active { background: var(--liniya); }
+
+/* Первый экран */
+.geroj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 24px; padding-bottom: 48px; }
+.geroj h1 { font-size: clamp(36px, 5.6vw, 72px); }
+.geroj .dlya { margin-top: 16px; font-size: clamp(18px, 1.6vw, 20px); color: var(--tekst-2); max-width: 30em; }
+.ot { display: flex; align-items: baseline; gap: 12px; margin: 24px 0; font-weight: 700; font-size: clamp(20px, 2vw, 24px); }
+.ot b { color: var(--krasny); font-size: clamp(60px, 8vw, 96px); line-height: .95; letter-spacing: -.04em; }
+.slovo { margin-top: 20px; font-size: 16px; color: var(--tekst-2); }
+.geroj-foto img { width: 100%; max-height: 76vh; object-fit: contain; }
+
+/* Полка с ценами */
+.polka { display: grid; grid-template-columns: .8fr 1fr 1.25fr; margin-top: 40px; padding: 0; list-style: none; position: relative; }
+.tovar { display: grid; grid-template-rows: 1fr auto auto; text-align: center; }
+.tovar-foto { display: flex; align-items: flex-end; justify-content: center; height: clamp(260px, 32vw, 400px); padding-inline: 12px; }
+.tovar-foto img { width: auto; object-fit: contain; object-position: bottom; }
+.t35 img { height: 72%; } .t70 img { height: 98%; } .t1000 img { width: 94%; max-height: 80%; }
+/* на широком экране планка, ценник и счётчик стоят в общей сетке товара */
+.pravo { display: contents; }
+.planka { background: var(--chern); padding: 12px; display: flex; justify-content: center; }
+.cennik { width: min(100%, 232px); background: var(--krasny); color: #fff; border-radius: 4px; padding: 12px 16px; text-align: left; transform: translateY(8px); }
+.cennik h3 { font-size: 18px; letter-spacing: 0; display: flex; justify-content: space-between; gap: 8px; }
+.cennik h3 small { font-weight: 400; font-size: 14px; }
+.cennik .cena { display: block; font-weight: 700; font-size: clamp(36px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; }
+.cennik .za100 { font-size: 14px; }
+.schet { display: flex; align-items: center; justify-content: center; gap: 4px; padding-top: 28px; }
+.schet button { width: 52px; height: 52px; border: 0; border-radius: 8px; background: var(--ser); font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; touch-action: manipulation; transition: background-color .2s var(--krivaya), transform .2s var(--krivaya); }
+.schet button:hover { background: var(--liniya); }
+.schet button:active { transform: scale(.94); }
+.schet button:disabled { color: #a9a9ae; cursor: default; background: var(--ser); transform: none; }
+.schet output { min-width: 48px; font-weight: 700; font-size: 24px; }
+
+.zakaz { margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--chern); display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px 32px; align-items: end; }
+.zakaz label { display: block; font-weight: 500; font-size: 16px; margin-bottom: 8px; }
+.zakaz input { width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--liniya); border-radius: 8px; background: #fff; font-size: 18px; }
+.zakaz input:focus { border-color: var(--chern); outline: none; }
+.itog { font-size: 16px; color: var(--tekst-2); }
+.itog b { display: block; color: var(--chern); font-size: 36px; line-height: 1.1; letter-spacing: -.03em; }
+.primech { grid-column: 1 / -1; font-size: 16px; color: var(--tekst-2); }
+
+/* Что внутри */
+.vnutri { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+.vnutri > img { width: 100%; border-radius: 8px; }
+.vnutri .vvod { margin-top: 20px; font-size: 20px; }
+.fakty { margin-top: 32px; }
+.fakty div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding-block: 12px; border-top: 1px solid var(--liniya); }
+.fakty dt { color: var(--tekst-2); } .fakty dd { margin: 0; font-weight: 700; }
+.istochnik { margin-top: 16px; font-size: 14px; color: var(--tekst-2); }
+
+/* Как делаем */
+.delaem { background: var(--chern); color: #fff; }
+.shagi { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.shagi video, .shagi img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: #222; }
+.shagi h3 { margin-top: 16px; font-size: 24px; }
+.shagi p { margin-top: 8px; font-size: 16px; color: #c9c9ce; }
+
+/* Доставка и магазины */
+.gde { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 7vw, 96px); }
+.gde ol { margin-top: 24px; padding-left: 1.3em; display: grid; gap: 12px; }
+.gde li::marker { font-weight: 700; color: var(--krasny); }
+.gde p { margin-top: 20px; }
+.telefon { display: inline-flex; align-items: center; min-height: 56px; font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em; text-decoration-color: var(--krasny); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.gde img { margin-top: 24px; width: 100%; border-radius: 8px; }
+.goroda { list-style: none; margin-top: 24px; }
+.goroda li { padding-block: 12px; border-top: 1px solid var(--liniya); display: flex; justify-content: space-between; gap: 16px; }
+.goroda b { font-size: 20px; white-space: nowrap; } .goroda span { color: var(--tekst-2); text-align: right; }
+
+/* Вопросы */
+.voprosy { display: grid; grid-template-columns: 1fr 2fr; gap: 32px clamp(24px, 5vw, 80px); border-top: 2px solid var(--chern); }
+details { border-bottom: 1px solid var(--liniya); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding-block: 12px; font-weight: 700; font-size: 20px; line-height: 1.25; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 30px; font-weight: 400; color: var(--krasny); transition: transform .3s var(--krivaya); }
+details[open] summary::after { transform: rotate(45deg); }
+summary:hover { color: var(--krasny); }
+details p { padding: 0 40px 20px 0; }
+
+/* Последний призыв и подвал */
+.proba { background: var(--krasny); color: #fff; }
+.proba .shir { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
+.proba p { margin-top: 12px; font-size: 20px; }
+.proba .knopka { background: var(--chern); } .proba .knopka:hover { background: #2b2b2e; }
+.proba :focus-visible { outline-color: #fff; }
+.podval { padding-block: 40px 48px; font-size: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+.podval a { display: inline-flex; align-items: center; min-height: 48px; }
+.podval small { font-size: 14px; color: var(--tekst-2); flex-basis: 100%; }
+
+/* Полоска заказа на телефоне */
+.lenta { display: none; }
+
+@media (max-width: 900px) {
+  .shagi { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
+  .zakaz { grid-template-columns: 1fr 1fr; } .zakaz .knopka { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .shapka nav a:not(.ostaetsya) { display: none; }
+  .geroj { grid-template-columns: 1fr; gap: 8px; padding-bottom: 40px; }
+  .geroj-foto { order: 2; } .geroj-foto img { max-height: none; width: min(100%, 440px); margin-inline: auto; }
+  .ot { margin: 16px 0; }
+  .geroj .knopka { width: 100%; }
+  /* полка: каждый товар своей строкой, ценник на планке справа */
+  .polka { grid-template-columns: 1fr; gap: 24px; }
+  .tovar { grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto; gap: 12px; align-items: end; border-bottom: 12px solid var(--chern); }
+  .tovar-foto { height: 208px; padding: 0; }
+  .t1000 img { width: 100%; max-height: 100%; margin: 0; }
+  .tovar .pravo { display: block; padding-bottom: 16px; }
+  .planka { background: none; padding: 0; }
+  .cennik { width: 100%; transform: none; padding: 12px; }
+  .schet { padding-top: 12px; justify-content: space-between; } .schet output { min-width: 32px; }
+  .vnutri, .gde, .voprosy, .proba .shir { grid-template-columns: 1fr; }
+  .fakty div { grid-template-columns: 7em 1fr; }
+  .zakaz { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+  .proba .knopka { width: 100%; }
+  details p { padding-right: 0; }
+  .lenta { position: fixed; inset: auto 0 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--chern); transform: translateY(110%); visibility: hidden; transition: transform .4s var(--krivaya), visibility .4s; }
+  .lenta.vidna { transform: none; visibility: visible; }
+  .lenta span { font-size: 14px; line-height: 1.25; color: var(--tekst-2); } .lenta b { display: block; font-size: 24px; color: var(--chern); }
+  .lenta .knopka { min-height: 48px; padding-inline: 20px; font-size: 16px; }
+  .podval { padding-bottom: 104px; }
+}
+
+/* Появление идёт за прокруткой, без таймеров */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes vyhod { from { opacity: .2; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    .tovar-foto img, .shagi li, .vnutri > img { animation: vyhod linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
