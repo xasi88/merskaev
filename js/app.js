@@ -1,5 +1,5 @@
-import { TOVARY } from './ceny.js?v=c101fd7f';
-import { rub, summa, tekst, ssylka } from './zakaz.js?v=c101fd7f';
+import { TOVARY } from './ceny.js?v=436e6864';
+import { rub, summa, tekst, ssylka } from './zakaz.js?v=436e6864';
 
 const $ = (s, o = document) => o.querySelector(s);
 const korzina = { 35: 0, 70: 1, 1000: 0 };
